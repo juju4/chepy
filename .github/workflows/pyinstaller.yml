@@ -289,8 +289,7 @@ jobs:
         run: |
           pip install py-tlsh ppdeep
           pip install git+https://github.com/juju4/hashdir@devel
-          hashdir -m md5,sha1,sha512,ssdeep,tlsh --workers 2 --log-level debug -o dist/chepy.ndjson dist/*
-          cat dist/chepy.ndjson
+          hashdir -m md5,sha1,sha512,ssdeep,tlsh --workers 2 --log-level debug -o dist/chepy.ndjson dist/chepy/*
         continue-on-error: true
       - name: Upload ndjson hashes
         uses: actions/upload-artifact@v7
